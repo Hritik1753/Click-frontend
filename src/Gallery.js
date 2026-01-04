@@ -6,7 +6,7 @@ const Gallery = ({ refresh , isAdmin}) => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [loading, setLoading] = useState(true);
   const fetchImages = () => {
-    fetch("http://localhost:5000/api/images")
+    fetch("https://click-backend-xk8j.onrender.com/api/images")
       .then((res) => res.json())
       .then((data) => {
         setImages(data);
@@ -19,9 +19,7 @@ const Gallery = ({ refresh , isAdmin}) => {
   }, [refresh]);
 
   const deleteImage = async (public_id) => {
-    if (!window.confirm("Delete this image?")) return;
-
-    await fetch(`http://localhost:5000/api/images/${public_id}`, {
+    await fetch(`https://click-backend-xk8j.onrender.com/api/images/${public_id}`, {
       method: "DELETE",
     });
 
@@ -82,7 +80,6 @@ const Gallery = ({ refresh , isAdmin}) => {
         ))}
       </div>
 
-      {/* IMAGE MODAL */}
       {selectedImage && (
         <div className="modal" onClick={() => setSelectedImage(null)}>
           <span className="close">&times;</span>
